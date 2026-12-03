@@ -67,6 +67,24 @@ The pipeline uses two items from that record:
 - `task-motor-imagery_events.tsv`: the motor imagery event markers
 
 Unzip `edffile.zip` and arrange the files as follows (the `EEGLiu2024/` folder is already excluded from version control via `.gitignore`):
+    
+    EEGLiu2024/
+    ├── edffile/
+    │   ├── sub-01/
+    │   │   └── eeg/
+    │   │       └── sub-01_task-motor-imagery_eeg.edf
+    │   ├── sub-02/
+    │   └── ...
+    └── task-motor-imagery_events.tsv
+
+### Usage
+1. Install the dependencies: `pip install -r requirements.txt`
+2. In `main()` of `Preprocessing.py`, set the two data paths:
+   - `root = r"EEGLiu2024/edffile"`
+   - `eventsroot = r"EEGLiu2024/task-motor-imagery_events.tsv"`
+3. Run the pipeline from the repository root: `python Preprocessing.py`
+
+Outputs are written to `CleanEEG/`, `UnfilteredCleanEpochs/` and `EpochsEEG/` (including `preprocessing_summary.csv`), with a log in `preprocessing.log`.
 
 ## License
 This project is licensed under the **Apache License 2.0** - see the [LICENSE](LICENSE) file for details.
@@ -85,5 +103,5 @@ If you use this code, the signal processing part or any other part, please cite 
   title = {Signal Processing for Stroke EEG},
   year = {2026},
   version = {v1.0.0},
-  url = {(https://github.com/DrGiovannaDalRi/Signal-Processing-for-Stroke-EEG)}
+  url = {https://github.com/DrGiovannaDalRi/Signal-Processing-for-Stroke-EEG}
 }
