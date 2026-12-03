@@ -59,6 +59,15 @@ The CSD output appears visually denser than the sensor-space trace, independent 
 * Dataset: Liu, H., Wei, P., Wang, H., et al. (2024). *An EEG motor imagery dataset for brain computer interface in acute stroke patients*. Scientific Data, 11, 131. https://doi.org/10.1038/s41597-023-02787-8
 * Duplicate Subject Exclusion: In the public release, subjects `05`, `15`, and `49` are derived duplicates of subjects `04`, `11`, and `47`. They are excluded (`exclude_derived=True`) to avoid bias in cross-subject evaluation.
 
+## Data
+The EEG data are not redistributed in this repository. Download them from the original Figshare record of Liu et al. (2024): https://doi.org/10.6084/m9.figshare.21679035.v5
+
+The pipeline uses two items from that record:
+- `edffile.zip`: one `.edf` recording per subject
+- `task-motor-imagery_events.tsv`: the motor imagery event markers
+
+Unzip `edffile.zip` and arrange the files as follows (the `EEGLiu2024/` folder is already excluded from version control via `.gitignore`):
+
 ## License
 This project is licensed under the **Apache License 2.0** - see the [LICENSE](LICENSE) file for details.
 
@@ -76,5 +85,5 @@ If you use this code, the signal processing part or any other part, please cite 
   title = {Signal Processing for Stroke EEG},
   year = {2026},
   version = {v1.0.0},
-  url = {(https://github.com/DrGiovannaDalRi/Signal-Processing-for-Stroke-EEG)
+  url = {(https://github.com/DrGiovannaDalRi/Signal-Processing-for-Stroke-EEG)}
 }
